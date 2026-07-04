@@ -1,0 +1,323 @@
+/* ============================================
+         PIG DICE GAME — Aqua Glass Edition
+         Fonts: Poppins (sarlavha/raqam) + Inter (UI)
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --teal-1: #6fd6cd;
+  --teal-2: #3e93a3;
+  --blue-3: #2a6a83;
+  --blue-4: #1c4b60;
+
+  --navy: #1f3a52;
+  --navy-deep: #17324a;
+  --navy-light: #2e5a78;
+
+  --panel-left: rgba(255, 255, 255, 0.55);
+  --panel-right: rgba(70, 140, 150, 0.30);
+
+  --white: #ffffff;
+  --ink: #17314a;
+  --ink-soft: rgba(23, 49, 74, 0.6);
+
+  --shadow: rgba(10, 40, 55, 0.35);
+
+  --font-display: 'Poppins', sans-serif;
+  --font-ui: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-ui);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  background: linear-gradient(135deg, var(--teal-1) 0%, var(--teal-2) 40%, var(--blue-3) 70%, var(--blue-4) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(115deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 2px,
+      transparent 2px,
+      transparent 60px);
+  pointer-events: none;
+}
+
+.player--winner {
+  background-color: #2ecc71;
+  color: white;
+}
+
+.player--winner .score,
+.player--winner .name,
+.player--winner .current {
+  color: white;
+}
+
+.player--loser {
+  background-color: #f5f5f5;
+  /* oqroq */
+  opacity: 0.7;
+}
+
+/* ============================
+        ASOSIY KARTA (main)
+   ============================ */
+
+main {
+  position: relative;
+  display: flex;
+  width: min(920px, 94vw);
+  height: min(560px, 82vh);
+  border-radius: 3rem;
+  overflow: visible;
+  box-shadow:
+    0 30px 60px var(--shadow),
+    0 0 0 1px rgba(18, 219, 112, 0.35) inset;
+  z-index: 2;
+}
+
+/* ============================
+       O'YINCHI PANELLARI
+   ============================ */
+
+.player {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 4rem 2.4rem;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: background 0.5s ease;
+}
+
+.player--0 {
+  background: var(--panel-left);
+  border-radius: 3rem 0 0 3rem;
+}
+
+.player--1 {
+  background: var(--panel-right);
+  border-radius: 0 3rem 3rem 0;
+}
+
+.player--active {
+  filter: brightness(1.04);
+}
+
+.player--active .name {
+  color: var(--navy);
+}
+
+.player--winner {
+  filter: brightness(1.08);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.score {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 9vw, 7.2rem);
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1;
+}
+
+.current {
+  background: var(--navy-deep);
+  border-radius: 1.4rem;
+  padding: 1.2rem 2.8rem;
+  min-width: 11rem;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(10, 30, 45, 0.35);
+}
+
+.current-label {
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 0.4rem;
+}
+
+.current-score {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* ============================
+        ZAR (DICE)
+   ============================ */
+
+.dice {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6.4rem;
+  height: 6.4rem;
+  border-radius: 1rem;
+  background: var(--white);
+  box-shadow:
+    0 12px 26px rgba(10, 30, 45, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.6);
+  z-index: 6;
+}
+
+.dice.hidden {
+  display: none;
+}
+
+/* ============================
+          TUGMALAR
+   ============================ */
+
+.btn {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 5rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  z-index: 7;
+}
+
+.btn:hover {
+  transform: translateX(-50%) translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.btn:active {
+  transform: translateX(-50%) scale(0.96);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--navy-deep);
+  outline-offset: 3px;
+}
+
+.btn-new {
+  margin-top: -20px;
+  font-size: 1.1rem;
+  padding: 1rem 2rem;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 10px 20px rgba(10, 30, 45, 0.25);
+}
+
+.btn-roll {
+  top: 62%;
+  font-size: 1.2rem;
+  padding: 1.1rem 2.6rem;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 12px 24px rgba(10, 30, 45, 0.3);
+}
+
+.btn-hold {
+  top: 76%;
+  font-size: 1.2rem;
+  padding: 1.1rem 2.6rem;
+  background: var(--navy-deep);
+  color: var(--white);
+  box-shadow: 0 12px 24px rgba(10, 30, 45, 0.35);
+}
+
+/* ============================
+            MEDIA
+   ============================ */
+
+@media (max-width: 768px) {
+  body {
+    padding: 1.6rem;
+  }
+
+  main {
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    min-height: 90vh;
+  }
+
+  .player--0 {
+    border-radius: 3rem 3rem 0 0;
+  }
+
+  .player--1 {
+    border-radius: 0 0 3rem 3rem;
+  }
+
+  .player {
+    padding: 3rem 2rem;
+    gap: 1.4rem;
+  }
+
+  .score {
+    font-size: clamp(4rem, 14vw, 5.5rem);
+  }
+
+  .dice {
+    width: 5.2rem;
+    height: 5.2rem;
+  }
+
+  .btn-new {
+    top: -1.2rem;
+    font-size: 1rem;
+    padding: 0.9rem 1.8rem;
+  }
+
+  .btn-roll {
+    top: unset;
+    bottom: 8rem;
+  }
+
+  .btn-hold {
+    top: unset;
+    bottom: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}
